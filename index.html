@@ -4,62 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lofi Music Generator</title>
-    <link rel="stylesheet" href="https://cdn.tailwindcss.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <style>
         body {
+            background-color: #f5f5f5;
             font-family: 'Inter', sans-serif;
+        }
+        .lofi-player {
+            width: 80%;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .lofi-player h1 {
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .lofi-player p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .genre-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        .genre-button:hover {
+            background-color: #3e8e41;
+        }
+        .music-player {
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .music-player audio {
+            width: 100%;
+            height: 100%;
         }
     </style>
 </head>
-<body class="h-screen flex justify-center items-center bg-gray-100">
-    <div class="max-w-lg w-full mx-auto p-10 bg-white rounded-lg shadow-lg">
-        <h1 class="text-3xl text-gray-600 font-bold mb-4">Lofi Music Generator</h1>
-        <p class="text-lg text-gray-500 mb-6">Create your own lofi music with our generator!</p>
-        <form>
-            <div class="mb-4">
-                <label for="mood" class="block text-lg text-gray-600 mb-2">Mood:</label>
-                <select id="mood" class="block w-full p-2 pl-10 text-lg text-gray-600 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-600">
-                    <option value="relaxing">Relaxing</option>
-                    <option value="focus">Focus</option>
-                    <option value="chill">Chill</option>
-                </select>
-            </div>
-            <div class="mb-4">
-                <label for="instrument" class="block text-lg text-gray-600 mb-2">Instrument:</label>
-                <select id="instrument" class="block w-full p-2 pl-10 text-lg text-gray-600 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-600">
-                    <option value="piano">Piano</option>
-                    <option value="guitar">Guitar</option>
-                    <option value="synth">Synth</option>
-                </select>
-            </div>
-            <div class="mb-4">
-                <label for="tempo" class="block text-lg text-gray-600 mb-2">Tempo:</label>
-                <input type="range" id="tempo" min="60" max="120" value="90" class="block w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
-                <span class="block text-lg text-gray-600 mt-2">Tempo: <span id="tempo-value">90</span></span>
-            </div>
-            <button class="w-full p-2 pl-5 pr-5 bg-gray-600 text-gray-100 text-lg rounded-lg focus:border-4 border-gray-300" type="button" onclick="generateMusic()">Generate Music</button>
-        </form>
-        <div class="mt-6">
-            <audio id="music" controls class="w-full"></audio>
+<body>
+    <div class="lofi-player">
+        <h1>Lofi Music Generator</h1>
+        <p>Click on a genre to generate lofi music</p>
+        <button class="genre-button" onclick="generateMusic('hiphop')">Hiphop</button>
+        <button class="genre-button" onclick="generateMusic('jazz')">Jazz</button>
+        <button class="genre-button" onclick="generateMusic('electronic')">Electronic</button>
+        <div class="music-player">
+            <audio id="music-player" controls></audio>
         </div>
     </div>
     <script>
-        function generateMusic() {
-            const mood = document.getElementById('mood').value;
-            const instrument = document.getElementById('instrument').value;
-            const tempo = document.getElementById('tempo').value;
-            const music = document.getElementById('music');
-            music.innerHTML = '';
-            music.innerHTML = '<source src="https://example.com/lofi-music-' + mood + '-' + instrument + '-' + tempo + '.mp3" type="audio/mp3">';
-            music.load();
-            music.play();
+        function generateMusic(genre) {
+            const audio = document.getElementById('music-player');
+            audio.src = `https://example.com/${genre}.mp3`;
+            audio.play();
         }
-        document.getElementById('tempo').addEventListener('input', function() {
-            document.getElementById('tempo-value').innerText = this.value;
-        });
     </script>
 </body>
 </html>
